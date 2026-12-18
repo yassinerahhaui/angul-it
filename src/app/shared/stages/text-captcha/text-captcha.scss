@@ -1,0 +1,48 @@
+.captcha-card {
+  width: 100%;
+  max-width: 380px;
+  user-select: none;
+  color: #0f172a;
+}
+
+.code-box {
+  background-color: #f8fafc;
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 8px,
+      rgba(13, 110, 253, 0.06) 8px,
+      rgba(13, 110, 253, 0.06) 16px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 12px,
+      rgba(15, 23, 42, 0.04) 12px,
+      rgba(15, 23, 42, 0.04) 24px
+    );
+
+  // Subtle strike-through noise line
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 50% 10% auto;
+    height: 2px;
+    background: rgba(13, 110, 253, 0.28);
+    transform: rotate(-4deg);
+    pointer-events: none;
+  }
+}
+
+.captcha-char {
+  display: inline-block;
+  font-family: 'Courier New', Courier, monospace;
+  color: #0f172a;
+  pointer-events: none;
+  text-shadow: 1px 1px 0 rgba(13, 110, 253, 0.15);
+}
+
+.code-input {
+  letter-spacing: 0.25em;
+}

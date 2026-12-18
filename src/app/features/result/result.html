@@ -1,1 +1,87 @@
-<p>result works!</p>
+<div class="card shadow-sm border mx-auto overflow-hidden result-card bg-white" data-bs-theme="light">
+  <!-- Header -->
+  <div class="bg-success fg-white p-4 text-center">
+    <div class="success-icon rounded-circle bg-white fg-success d-inline-flex align-items-center justify-content-center mb-3 shadow-sm">
+      <i class="bi bi-shield-fill-check fs-2" aria-hidden="true"></i>
+    </div>
+    <h1 class="h4 fw-bold mb-1">Verification Complete!</h1>
+    <p class="small mb-0 opacity-75">
+      You have proven you're human across all 3 challenges.
+    </p>
+  </div>
+
+  <!-- Body -->
+  <div class="card-body p-4 bg-white">
+    <!-- Quick Stats -->
+    <div class="row g-2 mb-4 text-center">
+      <div class="col-4">
+        <div class="stat-box rounded-3 p-2 border bg-light">
+          <div class="fw-bold fs-5 fg-primary">3 / 3</div>
+          <div class="stat-label fg-secondary">Stages</div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="stat-box rounded-3 p-2 border bg-light">
+          <div class="fw-bold fs-5 fg-primary">{{ totalAttempts() }}</div>
+          <div class="stat-label fg-secondary">Attempts</div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="stat-box rounded-3 p-2 border bg-light">
+          <div class="fw-bold fs-5 fg-success">{{ accuracy() }}%</div>
+          <div class="stat-label fg-secondary">Accuracy</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage Breakdown -->
+    <h2 class="h6 fw-bold mb-3 fg-secondary text-uppercase small">Challenge Summary</h2>
+    <ul class="list-group list-group-flush border rounded-3 overflow-hidden mb-4">
+      @for (stage of stages(); track stage.name) {
+        <li class="list-group-item d-flex align-items-center justify-content-between py-3 px-3 bg-white">
+          <div class="d-flex align-items-center gap-3">
+            <span class="stage-icon rounded-2 d-inline-flex align-items-center justify-content-center fg-primary">
+              <i [class]="'bi ' + stage.icon" aria-hidden="true"></i>
+            </span>
+            <div>
+              <div class="fw-semibold small">{{ stage.name }}</div>
+              <div class="stage-meta fg-secondary">
+                {{ stage.attempts }} {{ stage.attempts === 1 ? 'attempt' : 'attempts' }}
+              </div>
+            </div>
+          </div>
+
+          <span class="badge bg-success-subtle fg-success rounded-pill px-2 py-1">
+            ✓ Passed
+          </span>
+        </li>
+      }
+    </ul>
+
+    @if (completedDate()) {
+      <p class="text-center small fg-secondary mb-0">
+        Completed at {{ completedDate() }}
+      </p>
+    }
+  </div>
+
+  <!-- Footer Actions -->
+  <div class="card-footer bg-light border-top p-3 d-grid sm:d-flex justify-content-sm-between gap-2">
+    <a
+      routerLink="/"
+      class="btn btn-outline-secondary btn-sm px-3 d-inline-flex align-items-center justify-content-center gap-2"
+    >
+      <i class="bi bi-house" aria-hidden="true"></i>
+      <span>Back Home</span>
+    </a>
+
+    <button
+      type="button"
+      class="btn btn-primary btn-sm fw-semibold px-4 d-inline-flex align-items-center justify-content-center gap-2"
+      (click)="restartChallenge()"
+    >
+      <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+      <span>Restart Challenge</span>
+    </button>
+  </div>
+</div>

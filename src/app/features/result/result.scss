@@ -1,0 +1,26 @@
+.result-card {
+  width: 100%;
+  max-width: 480px;
+  color: #0f172a;
+}
+
+.success-icon {
+  width: 60px;
+  height: 60px;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stage-icon {
+  width: 36px;
+  height: 36px;
+  background: rgba(13, 110, 253, 0.1);
+}
+
+.stage-meta {
+  font-size: 0.75rem;
+}
