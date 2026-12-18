@@ -1,9 +1,9 @@
 import { Component, OnInit, inject, output, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-grid-captcha',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './grid-captcha.html',
   styleUrl: './grid-captcha.scss',
 })
@@ -28,6 +28,23 @@ export class GridCaptcha implements OnInit {
 
   ngOnInit(): void {
     this.images.set(this.generateImages());
+
+    // Restore saved state if already passed
+    try {
+      const raw = localStorage.getItem('angul_it_state');
+      const state = raw ? JSON.parse(raw) : null;
+
+      if (state?.gridPassed && state.gridData) {
+        this.captchaImages.set(state.gridData.captchaImages);
+        this.selectedImages.set(state.gridData.selectedImages);
+        this.attempts.set(state.gridAttempts ?? 1);
+        this.isVerified.set(true);
+        return;
+      }
+    } catch {
+      // Fallback to new captcha
+    }
+
     this.generateCaptcha();
   }
 
@@ -107,21 +124,25 @@ export class GridCaptcha implements OnInit {
   }
 
   private saveProgress(): void {
-    try {
-      const raw = localStorage.getItem('angul_it_state');
-      const state = raw ? JSON.parse(raw) : {};
-      localStorage.setItem(
-        'angul_it_state',
-        JSON.stringify({
-          ...state,
-          gridPassed: true,
-          gridAttempts: this.attempts(),
-          currentStage: 'math',
-          completed: false,
-        })
-      );
-    } catch {
-      // Ignore storage errors in restricted environments
-    }
+  try {
+    const raw = localStorage.getItem('angul_it_state');
+    const state = raw ? JSON.parse(raw) : {};
+    localStorage.setItem(
+      'angul_it_state',
+      JSON.stringify({
+        ...state,
+        gridPassed: true,
+        gridAttempts: this.attempts(),
+        gridData: {
+          captchaImages: this.captchaImages(),
+          selectedImages: this.selectedImages(),
+        },
+        currentStage: state.currentStage || 'math',
+        completed: state.completed ?? false,
+      })
+    );
+  } catch {
+    // Ignore storage errors
   }
+}
 }

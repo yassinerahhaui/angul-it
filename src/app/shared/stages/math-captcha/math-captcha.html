@@ -48,14 +48,27 @@
 
   <!-- Footer -->
   <div class="card-footer d-flex justify-content-between align-items-center bg-light border-top py-2 px-3">
-    <button type="button" class="btn btn-link fg-secondary p-1 fs-5 text-decoration-none" (click)="generateCaptcha()"
-      [disabled]="isVerified()" title="New equation" aria-label="Generate a new math equation">
-      ↻
-    </button>
+    <div class="d-flex align-items-center gap-1">
+      <a routerLink="/captcha/grid" class="btn btn-outline-secondary btn-sm">
+        ← Back
+      </a>
+      <button type="button" class="btn btn-link fg-secondary p-1 fs-5 text-decoration-none" (click)="generateCaptcha()"
+        [disabled]="isVerified()" title="New equation">
+        ↻
+      </button>
+    </div>
 
-    <button type="button" class="btn btn-primary btn-sm text-uppercase fw-semibold px-4" (click)="verify()"
-      [disabled]="isVerified()">
-      {{ isVerified() ? 'Verified ✓' : 'Verify' }}
-    </button>
+    <div class="d-flex align-items-center gap-2">
+      @if (!isVerified()) {
+      <button type="button" class="btn btn-primary btn-sm text-uppercase fw-semibold px-3" (click)="verify()">
+        Verify
+      </button>
+      } @else {
+      <a routerLink="/captcha/text" class="btn btn-success btn-sm fw-semibold px-3">
+        Next →
+      </a>
+      }
+    </div>
   </div>
+
 </div>

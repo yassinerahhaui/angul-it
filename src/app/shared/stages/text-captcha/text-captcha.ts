@@ -1,6 +1,6 @@
 import { Component, OnInit, inject, output, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 interface DistortedChar {
   char: string;
@@ -10,7 +10,7 @@ interface DistortedChar {
 
 @Component({
   selector: 'app-text-captcha',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './text-captcha.html',
   styleUrl: './text-captcha.scss',
 })
@@ -38,6 +38,24 @@ export class TextCaptcha implements OnInit {
   attempts = signal<number>(0);
 
   ngOnInit(): void {
+    // Restore saved state if already passed
+    try {
+      const raw = localStorage.getItem('angul_it_state');
+      const state = raw ? JSON.parse(raw) : null;
+
+      if (state?.textPassed && state.textData) {
+        this.captchaCode.set(state.textData.captchaCode);
+        this.distortedChars.set(state.textData.distortedChars);
+        this.answerControl.setValue(state.textData.captchaCode);
+        this.answerControl.disable();
+        this.attempts.set(state.textAttempts ?? 1);
+        this.isVerified.set(true);
+        return;
+      }
+    } catch {
+      // Fallback to new captcha
+    }
+
     this.generateCaptcha();
   }
 
@@ -110,13 +128,17 @@ export class TextCaptcha implements OnInit {
           ...state,
           textPassed: true,
           textAttempts: this.attempts(),
+          textData: {
+            captchaCode: this.captchaCode(),
+            distortedChars: this.distortedChars(),
+          },
           currentStage: 'result',
           completed: true,
           completedAt: new Date().toISOString(),
         })
       );
     } catch {
-      // Ignore storage errors in restricted environments
+      // Ignore storage errors
     }
   }
 }

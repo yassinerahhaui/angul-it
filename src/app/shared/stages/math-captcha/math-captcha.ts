@@ -1,12 +1,12 @@
 import { Component, OnInit, inject, output, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 type MathOperator = '+' | '-' | '×';
 
 @Component({
   selector: 'app-math-captcha',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './math-captcha.html',
   styleUrl: './math-captcha.scss',
 })
@@ -33,6 +33,26 @@ export class MathCaptcha implements OnInit {
   attempts = signal<number>(0);
 
   ngOnInit(): void {
+    // Restore saved state if already passed
+    try {
+      const raw = localStorage.getItem('angul_it_state');
+      const state = raw ? JSON.parse(raw) : null;
+
+      if (state?.mathPassed && state.mathData) {
+        this.num1.set(state.mathData.num1);
+        this.num2.set(state.mathData.num2);
+        this.operator.set(state.mathData.operator);
+        this.expectedAnswer.set(state.mathData.expectedAnswer);
+        this.answerControl.setValue(String(state.mathData.expectedAnswer));
+        this.answerControl.disable();
+        this.attempts.set(state.mathAttempts ?? 1);
+        this.isVerified.set(true);
+        return;
+      }
+    } catch {
+      // Fallback to new captcha
+    }
+
     this.generateCaptcha();
   }
 
@@ -115,12 +135,18 @@ export class MathCaptcha implements OnInit {
           ...state,
           mathPassed: true,
           mathAttempts: this.attempts(),
-          currentStage: 'text',
-          completed: false,
+          mathData: {
+            num1: this.num1(),
+            num2: this.num2(),
+            operator: this.operator(),
+            expectedAnswer: this.expectedAnswer(),
+          },
+          currentStage: state.currentStage || 'text',
+          completed: state.completed ?? false,
         })
       );
     } catch {
-      // Ignore storage errors in restricted environments
+      // Ignore storage errors
     }
   }
 }

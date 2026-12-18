@@ -17,68 +17,58 @@
   <div class="card-body p-1 bg-white">
     <div class="captcha-grid">
       @for (image of captchaImages(); track image) {
-        <div
-          role="button"
-          tabindex="0"
-          [attr.aria-pressed]="isSelected(image)"
-          (click)="toggleSelect(image)"
-          (keydown.enter)="toggleSelect(image)"
-          (keydown.space)="$event.preventDefault(); toggleSelect(image)"
-          class="captcha-tile position-relative overflow-hidden bg-light"
-          [class.selected]="isSelected(image)"
-        >
-          <img
-            [src]="'/images/' + image"
-            alt="Captcha Image"
-            class="captcha-img"
-            loading="lazy"
-          />
+      <div role="button" tabindex="0" [attr.aria-pressed]="isSelected(image)" (click)="toggleSelect(image)"
+        (keydown.enter)="toggleSelect(image)" (keydown.space)="$event.preventDefault(); toggleSelect(image)"
+        class="captcha-tile position-relative overflow-hidden bg-light" [class.selected]="isSelected(image)">
+        <img [src]="'/images/' + image" alt="Captcha Image" class="captcha-img" loading="lazy" />
 
-          @if (isSelected(image)) {
-            <span class="captcha-check badge rounded-circle bg-primary fg-white position-absolute top-0 start-0 m-1 d-flex align-items-center justify-content-center shadow-sm">
-              ✓
-            </span>
-          }
-        </div>
+        @if (isSelected(image)) {
+        <span
+          class="captcha-check badge rounded-circle bg-primary fg-white position-absolute top-0 start-0 m-1 d-flex align-items-center justify-content-center shadow-sm">
+          ✓
+        </span>
+        }
+      </div>
       }
     </div>
 
     <!-- Validation Feedback -->
     @if (errorMessage()) {
-      <div class="alert alert-danger py-2 px-3 small m-2 mb-1 d-flex align-items-center gap-2" role="alert">
-        <i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
-        <span>{{ errorMessage() }}</span>
-      </div>
+    <div class="alert alert-danger py-2 px-3 small m-2 mb-1 d-flex align-items-center gap-2" role="alert">
+      <i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
+      <span>{{ errorMessage() }}</span>
+    </div>
     }
 
     @if (isVerified()) {
-      <div class="alert alert-success py-2 px-3 small m-2 mb-1 d-flex align-items-center gap-2" role="status">
-        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
-        <span>Verified! Moving to the next challenge...</span>
-      </div>
+    <div class="alert alert-success py-2 px-3 small m-2 mb-1 d-flex align-items-center gap-2" role="status">
+      <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+      <span>Verified! Moving to the next challenge...</span>
+    </div>
     }
   </div>
 
   <!-- Footer -->
-  <div class="card-footer d-flex justify-content-between align-items-center bg-light py-2 px-3">
-    <button
-      type="button"
-      class="btn btn-link fg-secondary p-1 fs-5 text-decoration-none"
-      (click)="generateCaptcha()"
-      [disabled]="isVerified()"
-      title="Reload images"
-      aria-label="Reload captcha images"
-    >
-      ↻
-    </button>
+  <div class="card-footer d-flex justify-content-between align-items-center bg-light border-top py-2 px-3">
+    <div class="d-flex align-items-center gap-1">
+      <a routerLink="/" class="btn btn-outline-secondary btn-sm" title="Back to Home">
+        ← Back
+      </a>
+      <button type="button" class="btn btn-link fg-secondary p-1 fs-5 text-decoration-none" (click)="generateCaptcha()"
+        [disabled]="isVerified()" title="Reload images">
+        ↻
+      </button>
+    </div>
 
-    <button
-      type="button"
-      class="btn btn-primary btn-sm text-uppercase fw-semibold px-4"
-      (click)="verify()"
-      [disabled]="isVerified()"
-    >
-      {{ isVerified() ? 'Verified ✓' : 'Verify' }}
-    </button>
+    <div class="d-flex align-items-center gap-2">
+      @if (!isVerified()) {
+      <button type="button" class="btn btn-primary btn-sm text-uppercase fw-semibold px-3" (click)="verify()">
+        Verify
+      </button>
+      } @else {
+      <a routerLink="/captcha/math" class="btn btn-success btn-sm fw-semibold px-3">
+        Next →
+      </a>
+      }
+    </div>
   </div>
-</div>

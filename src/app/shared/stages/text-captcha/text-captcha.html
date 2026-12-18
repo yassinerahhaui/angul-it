@@ -55,14 +55,26 @@
 
   <!-- Footer -->
   <div class="card-footer d-flex justify-content-between align-items-center bg-light border-top py-2 px-3">
-    <button type="button" class="btn btn-link fg-secondary p-1 fs-5 text-decoration-none" (click)="generateCaptcha()"
-      [disabled]="isVerified()" title="New code" aria-label="Generate a new verification code">
-      ↻
-    </button>
+    <div class="d-flex align-items-center gap-1">
+      <a routerLink="/captcha/math" class="btn btn-outline-secondary btn-sm">
+        ← Back
+      </a>
+      <button type="button" class="btn btn-link fg-secondary p-1 fs-5 text-decoration-none" (click)="generateCaptcha()"
+        [disabled]="isVerified()" title="New code">
+        ↻
+      </button>
+    </div>
 
-    <button type="button" class="btn btn-primary btn-sm text-uppercase fw-semibold px-4" (click)="verify()"
-      [disabled]="isVerified()">
-      {{ isVerified() ? 'Verified ✓' : 'Finish' }}
-    </button>
+    <div class="d-flex align-items-center gap-2">
+      @if (!isVerified()) {
+      <button type="button" class="btn btn-primary btn-sm text-uppercase fw-semibold px-3" (click)="verify()">
+        Finish
+      </button>
+      } @else {
+      <a routerLink="/result" class="btn btn-success btn-sm fw-semibold px-3">
+        Next →
+      </a>
+      }
+    </div>
   </div>
 </div>

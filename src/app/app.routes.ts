@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { resultGuard } from '@core/guards/result-guard';
+import { stageGuard } from '@core/guards/stage-guard';
 import { Home } from '@features/home/home';
 import { Captcha } from '@features/captcha/captcha';
 import { Result } from '@features/result/result';
@@ -29,11 +30,13 @@ export const routes: Routes = [
       },
       {
         path: 'math',
+        canActivate: [stageGuard],
         component: MathCaptcha,
         title: 'Angul-It | Math Challenge',
       },
       {
         path: 'text',
+        canActivate: [stageGuard],
         component: TextCaptcha,
         title: 'Angul-It | Text Challenge',
       },
