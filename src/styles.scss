@@ -1,1 +1,13 @@
-/* You can add global styles to this file, and also import other style files */
+/* Shared color tokens for the entire Angul-It app */
+:root {
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-primary-soft: #eff6ff;
+  --color-primary-border: #bfdbfe;
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f8fafc;
+  --color-border: #e2e8f0;
+  --color-success: #16a34a;
+}
