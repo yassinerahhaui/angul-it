@@ -1,1 +1,83 @@
-<p>home works!</p>
+<section class="angul-home py-3 py-md-4">
+  <!-- Hero Card with soft dot backdrop and subtle radial glow -->
+  <div class="hero-shell text-center px-3 px-sm-4 px-md-5 py-5 mb-4 mb-md-5">
+    <div class="hero-content mx-auto">
+      <span class="hero-badge d-inline-flex align-items-center gap-2 rounded-pill px-3 py-2 mb-4">
+        <span class="status-dot" aria-hidden="true"></span>
+        <i class="bi bi-shield-check" aria-hidden="true"></i>
+        <span>Multi-Stage Verification</span>
+      </span>
+
+      <h1 class="hero-title fw-bold mb-3">
+        Prove you're human with
+        <span class="brand-accent">Angul-It</span>
+      </h1>
+
+      <p class="hero-subtitle mx-auto mb-4">
+        Complete 3 short interactive challenges testing visual recognition,
+        logic, and input accuracy. Your progress saves automatically across refreshes.
+      </p>
+
+      <div class="d-grid d-sm-flex justify-content-sm-center">
+        <a
+          routerLink="/captcha"
+          class="btn cta-btn btn-lg d-inline-flex align-items-center justify-content-center gap-2 px-4"
+        >
+          <i
+            [class]="hasActiveSession ? 'bi bi-play-fill' : 'bi bi-shield-lock'"
+            aria-hidden="true"
+          ></i>
+          <span>{{ hasActiveSession ? 'Resume Challenge' : 'Start Challenge' }}</span>
+          <i class="bi bi-arrow-right cta-arrow" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section Heading -->
+  <div class="text-center mb-3 mb-md-4">
+    <p class="section-eyebrow text-uppercase fw-semibold mb-1">How it works</p>
+    <h2 class="h5 fw-bold mb-0 section-title">Three quick verification steps</h2>
+  </div>
+
+  <!-- Challenge Preview Grid: 1 col mobile, 2+1 centered tablet, 3 cols desktop -->
+  <div class="row g-3 g-md-4 justify-content-center mb-4 mb-md-5 text-center">
+    @for (challenge of challenges; track challenge.title; let i = $index) {
+      <div class="col-12 md:col-6 lg:col-4">
+            <article class=" challenge-card h-100 p-4 d-flex flex-column">
+              <div class="d-flex align-items-start justify-content-between mb-3">
+                <div class="icon-box d-inline-flex mx-auto align-items-center justify-content-center rounded-3">
+                  <i [class]="'bi fs-4 ' + challenge.icon" aria-hidden="true"></i>
+                </div>
+                <!-- <span class="step-badge">0{{ i + 1 }}</span> -->
+              </div>
+
+              <h3 class="h6 fw-bold mb-2 card-heading">{{ challenge.title }}</h3>
+              <p class="small mb-0 card-copy">{{ challenge.description }}</p>
+            </article>
+      </div>
+    }
+  </div>
+
+  <!-- Trust / Highlights Pill Strip -->
+  <!-- <div class="d-flex justify-content-center">
+    <div
+      class="trust-strip d-flex flex-column flex-sm-row flex-wrap align-items-center justify-content-center gap-3 gap-sm-4 px-4 py-3"
+    >
+      <span class="trust-item d-inline-flex align-items-center gap-2">
+        <i class="bi bi-clock-history" aria-hidden="true"></i>
+        Auto-saved progress
+      </span>
+      <span class="trust-divider d-none d-sm-inline-block" aria-hidden="true"></span>
+      <span class="trust-item d-inline-flex align-items-center gap-2">
+        <i class="bi bi-shuffle" aria-hidden="true"></i>
+        Randomized sessions
+      </span>
+      <span class="trust-divider d-none d-sm-inline-block" aria-hidden="true"></span>
+      <span class="trust-item d-inline-flex align-items-center gap-2">
+        <i class="bi bi-phone" aria-hidden="true"></i>
+        Mobile &amp; tablet ready
+      </span>
+    </div>
+  </div> -->
+</section>
