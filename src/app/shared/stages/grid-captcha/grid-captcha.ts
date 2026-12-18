@@ -99,7 +99,6 @@ export class GridCaptcha implements OnInit {
     this.saveProgress();
     this.completed.emit(true);
 
-    // Navigate to next stage after a short visual confirmation
     setTimeout(() => {
       this.router.navigateByUrl('/captcha/math');
     }, 700);

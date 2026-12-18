@@ -1,10 +1,10 @@
 <div class="card shadow mx-auto overflow-hidden captcha-card">
   <!-- Header -->
-  <div class="bg-primary text-white p-3">
+  <div class="bg-primary fg-white p-3">
     <div class="d-flex justify-content-between align-items-start">
       <div>
         <p class="small mb-0 opacity-75">Select all images with</p>
-        <h2 class="h4 fw-bold mb-0">traffic lights</h2>
+        <h2 class="h5 fw-bold mb-0">traffic lights</h2>
       </div>
       <span class="badge bg-white fg-primary rounded-pill">
         {{ selectedImages().length }} selected
@@ -13,34 +13,32 @@
     <p class="small mb-0 opacity-75 mt-1">Click verify once there are none left.</p>
   </div>
 
-  <!-- Grid (4 columns) -->
+  <!-- Grid (4x4) -->
   <div class="card-body p-1 bg-white">
-    <div class="row row-cols-4 g-1">
+    <div class="captcha-grid">
       @for (image of captchaImages(); track image) {
-        <div class="col">
-          <div
-            role="button"
-            tabindex="0"
-            [attr.aria-pressed]="isSelected(image)"
-            (click)="toggleSelect(image)"
-            (keydown.enter)="toggleSelect(image)"
-            (keydown.space)="$event.preventDefault(); toggleSelect(image)"
-            class="captcha-tile position-relative overflow-hidden bg-light"
-            [class.selected]="isSelected(image)"
-          >
-            <img
-              [src]="'/images/' + image"
-              alt="Captcha Image"
-              class="captcha-img"
-              loading="lazy"
-            />
+        <div
+          role="button"
+          tabindex="0"
+          [attr.aria-pressed]="isSelected(image)"
+          (click)="toggleSelect(image)"
+          (keydown.enter)="toggleSelect(image)"
+          (keydown.space)="$event.preventDefault(); toggleSelect(image)"
+          class="captcha-tile position-relative overflow-hidden bg-light"
+          [class.selected]="isSelected(image)"
+        >
+          <img
+            [src]="'/images/' + image"
+            alt="Captcha Image"
+            class="captcha-img"
+            loading="lazy"
+          />
 
-            @if (isSelected(image)) {
-              <span class="captcha-check badge rounded-circle bg-primary position-absolute top-0 start-0 m-1 d-flex align-items-center justify-content-center shadow-sm">
-                ✓
-              </span>
-            }
-          </div>
+          @if (isSelected(image)) {
+            <span class="captcha-check badge rounded-circle bg-primary fg-white position-absolute top-0 start-0 m-1 d-flex align-items-center justify-content-center shadow-sm">
+              ✓
+            </span>
+          }
         </div>
       }
     </div>
@@ -65,7 +63,7 @@
   <div class="card-footer d-flex justify-content-between align-items-center bg-light py-2 px-3">
     <button
       type="button"
-      class="btn btn-link text-secondary p-1 fs-5 text-decoration-none"
+      class="btn btn-link fg-secondary p-1 fs-5 text-decoration-none"
       (click)="generateCaptcha()"
       [disabled]="isVerified()"
       title="Reload images"
